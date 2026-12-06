@@ -16,9 +16,6 @@ A breed of demon that specializes in forming deals with desperate humans. In exc
 ## Death
 The leader of the reapers and the personification of death. He is older than the universe and has existed as long as there has been life. He views mortals as less than ants and hates being disturbed. However, he has started to develop a taste for mortal junk food.
 
-## Damage
-Many of the Talents and Assets in *Iron & Salt* deal damage and require a challenge. Whenever this is the case, the Talent or Asset deals its damage in addition to whatever damage is dealt by the successful challenge. For instance, the Grenades from the Mountain card says `deal 3 Strikes of damage to all creatures within range` and require a Gales challenge to use. On a Gales challenge of 2, if a player rolls 4 Successes, the attack deals 2 Strikes of damage from the challenge plus 3 Strikes of damage from using the Asset, for a total of 5 Strikes.
-
 ## Demon
 A soldier of Hell, usually in charge of torturing the souls of mortals who are judged as evil and sentenced to an eternity in Hell. They can manifest on Earth as clouds of smoke and can take possession of humans (living or dead). While wearing a human, they are incredibly strong and some possess magical abilities.
 
