@@ -1,1 +1,19 @@
-<p>playsets works!</p>
+<h1>Playset Selection</h1>
+<div class="row">
+  <div class="col-sm-8 col-md-10">
+    <div class="row">
+      @for (playset of playsets; track playset.name) {
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <label class="selector-container" [class]="{ 'selected': playset == selectedPlayset }">
+            <img class="img-fluid" src="{{ playset.img }}" />
+            <input type="radio" name="playset" [value]="playset" (change)="onPlaysetSelect(playset)" style="display: none;"/>
+            <div>{{ playset.name }}</div>
+          </label>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <app-buttons (chooseEvent)="continue()" (resetEvent)="reset()"></app-buttons>
+  </div>
+</div>
