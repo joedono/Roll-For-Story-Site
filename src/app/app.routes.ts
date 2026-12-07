@@ -4,5 +4,6 @@ import { Playsets } from './components/playsets/playsets';
 
 export const routes: Routes = [
     { path: 'glossary', component: Glossary },
+    { path: 'creation', component: Glossary },
     { path: '', component: Playsets },
 ];
