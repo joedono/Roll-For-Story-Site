@@ -33,9 +33,8 @@ export class Playsets implements OnInit {
 
   continue() {
     if (this.selectedPlayset) {
-      this.characterBuilder.setPlayset(this.selectedPlayset).subscribe(_ => {
-        this.router.navigate(['/creation']);
-      })
+      this.characterBuilder.setPlayset(this.selectedPlayset)
+        .subscribe(_ => this.router.navigate(['/creation']) );
     } else {
       alert('Please select a playset.');
     }
