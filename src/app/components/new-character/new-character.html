@@ -1,1 +1,20 @@
-<p>new-character works!</p>
+<h1>Create a Character</h1>
+<div class="row">
+  <div class="col-sm-8 col-md-10">
+    <div class="row">
+      <div class="col-12">
+        <label>Core Suit</label>
+      </div>
+    </div>
+    <app-stats (selectedSuitEvent)="selectedSuitEvent($event)"></app-stats>
+    <div class="row">
+      <div class="col-12">
+        <label for="characterLevel">Starting Level</label>
+        <input type="number" [(ngModel)]="level" class="form-control" min="1" max="6" />
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <app-buttons (chooseEvent)="continue()" (resetEvent)="reset()"></app-buttons>
+  </div>
+</div>
