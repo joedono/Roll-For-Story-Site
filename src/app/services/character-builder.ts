@@ -68,11 +68,11 @@ export class CharacterBuilder {
     let card = new CardModel();
 
     card.title = title;
-    card.pasts = yaml.Backstories as PastModel[];
-    card.skills = yaml.Talents as SkillModel[];
-    card.troubles = yaml.Flaws as TroubleModel[];
-    card.edges = yaml["Signature Move"] as EdgeModel[];
-    card.gears = yaml.Inventory as GearModel[];
+    card.pasts = yaml.Past as PastModel[];
+    card.skills = yaml.Skill as SkillModel[];
+    card.troubles = yaml.Trouble as TroubleModel[];
+    card.edges = yaml.Edge as EdgeModel[];
+    card.gears = yaml.Gear as GearModel[];
 
     card.pasts.forEach(past => {
       past.card = card.title;
