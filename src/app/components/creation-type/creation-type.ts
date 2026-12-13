@@ -1,9 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CharacterBuilder } from '../../services/character-builder';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [ RouterLink ],
   selector: 'app-creation-type',
   styleUrl: './creation-type.less',
   templateUrl: './creation-type.html',
