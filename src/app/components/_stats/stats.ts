@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,16 @@ import { Component } from '@angular/core';
   styleUrl: './stats.less',
   templateUrl: './stats.html',
 })
-export class Stats {}
+export class Stats {
+  @Output() selectedSuitEvent = new EventEmitter<string>();
+  selectedSuit: string;
+
+  constructor() {
+    this.selectedSuit = "";
+  }
+
+  onSuitSelect(suit: string): void {
+    this.selectedSuit = suit;
+    this.selectedSuitEvent.emit(suit);
+  }
+}
