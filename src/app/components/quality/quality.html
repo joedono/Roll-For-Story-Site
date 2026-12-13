@@ -1,1 +1,25 @@
-<p>quality works!</p>
+<h1>{{ title }} - Level {{ currentLevel }}</h1>
+<div class="row">
+  <div class="col-sm-8 col-md-10">
+    <div class="row"> 
+      @for (quality of qualities; track quality) {
+        <div class="col-md-6">
+          <label class="selector-container-quality" [class]="{ 'selected': quality == selectedQuality }">
+            <input type="radio" name="quality" [value]="quality" (change)="selectQuality(quality)" style="display: none;"/>
+            <h2>{{ quality.title }}</h2>
+            <p>{{ quality.description }}</p>
+            @for (subQuality of quality.subQualities; track subQuality) {
+              <div>
+                <h3>{{ subQuality.title }}</h3>
+                <p>{{ subQuality.description }}</p>
+              </div>
+            }
+          </label>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <app-buttons (chooseEvent)="continue()" (resetEvent)="reset()"></app-buttons>
+  </div>
+</div>
