@@ -1,24 +1,24 @@
 <div class="row">
   <div class="col-sm-6 col-md-3">
-    <label class="selector-container-suit" [ngClass]="{ 'selected': 'Arm' == selectedSuit }">
+    <label class="selector-container-suit" [class]="{ 'selected': 'Arm' == selectedSuit }">
       <input type="radio" name="suit" value="Arm" (change)="onSuitSelect('Arm')" style="display: none;"/>
       Arm
     </label>
   </div>
   <div class="col-sm-6 col-md-3">
-    <label class="selector-container-suit" [ngClass]="{ 'selected': 'Leg' == selectedSuit }">
+    <label class="selector-container-suit" [class]="{ 'selected': 'Leg' == selectedSuit }">
       <input type="radio" name="suit" value="Leg" (change)="onSuitSelect('Leg')" style="display: none;"/>
       Leg
     </label>
   </div>
   <div class="col-sm-6 col-md-3">
-    <label class="selector-container-suit" [ngClass]="{ 'selected': 'Brain' == selectedSuit }">
+    <label class="selector-container-suit" [class]="{ 'selected': 'Brain' == selectedSuit }">
       <input type="radio" name="suit" value="Brain" (change)="onSuitSelect('Brain')" style="display: none;"/>
       Brain
     </label>
   </div>
   <div class="col-sm-6 col-md-3">
-    <label class="selector-container-suit" [ngClass]="{ 'selected': 'Face' == selectedSuit }">
+    <label class="selector-container-suit" [class]="{ 'selected': 'Face' == selectedSuit }">
       <input type="radio" name="suit" value="Face" (change)="onSuitSelect('Face')" style="display: none;"/>
       Face
     </label>
