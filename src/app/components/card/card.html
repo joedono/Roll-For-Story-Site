@@ -1,1 +1,24 @@
-<p>card works!</p>
+<h1>Pick a Card - Level {{ level }}</h1>
+<div class="row">
+  <div class="col-sm-8 col-md-10">
+    <div class="row">
+      <div class="col-12">
+        <label class="selector-container" [class]="{ 'selected': 'Random' == selectedCard }">
+          <input type="radio" name="card" value="Random" (change)="selectCard('Random')" style="display: none;"/>
+          <strong>Random</strong>
+        </label>
+      </div>
+      @for (card of cards; track card) {
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <label class="selector-container" [class]="{ 'selected': card == selectedCard }">
+            <input type="radio" name="card" [value]="card" (change)="selectCard(card)" style="display: none;"/>
+            {{ card }}
+          </label>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="col-sm-4 col-md-2">
+    <app-buttons (chooseEvent)="continue()" (resetEvent)="reset()"></app-buttons>
+  </div>
+</div>

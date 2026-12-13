@@ -34,6 +34,10 @@ export class CharacterBuilder {
 
   private http = inject(HttpClient);
 
+  getCards(): string[] {
+    return this.cards;
+  }
+
   setPlayset(playset: PlaysetMetaModel): Observable<any> {
     this.playsetMeta = playset;
     this.playsetDataUrl = playset.file;
