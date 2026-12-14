@@ -17,7 +17,7 @@ jobs:
         build_configuration: production
         base_href: /Roll-for-Story-Site/
         deploy_branch: gh-pages
-        angular_dist_build_folder: dist/roll-for-story
+        angular_dist_build_folder: dist/roll-for-story/browser
 
 permissions:
   contents: write
