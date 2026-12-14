@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CharacterBuilder } from '../../services/character-builder';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PlaysetsApi } from '../../services/playsets-api';
 import { PlaysetMetaModel } from '../../models/playset-meta.model';
 import { PlaysetModel } from '../../models/playset.model';
@@ -10,9 +10,11 @@ import { TroubleModel } from '../../models/trouble.model';
 import { EdgeModel } from '../../models/edge.model';
 import { GearModel } from '../../models/gear.model';
 import { QualityModel } from '../../models/quality.model';
+import { FormsModule } from '@angular/forms';
+import { Stats } from '../_stats/stats';
 
 @Component({
-  imports: [],
+  imports: [ FormsModule, RouterLink, Stats ],
   selector: 'app-character-sheet',
   styleUrl: './character-sheet.less',
   templateUrl: './character-sheet.html',
@@ -20,6 +22,7 @@ import { QualityModel } from '../../models/quality.model';
 export class CharacterSheet implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private cdRef = inject(ChangeDetectorRef);
   private playsetService = inject(PlaysetsApi);
   private builderService = inject(CharacterBuilder);
 
@@ -129,13 +132,15 @@ export class CharacterSheet implements OnInit {
               break;
           }
         });
+
+        this.cdRef.detectChanges();
       });
     });
   }
 
   private addStatBonus(past: QualityModel): void {
     past.subQualities.forEach(subQuality => {
-      if (subQuality.title == 'Suits') {
+      if (subQuality.title == 'Stat') {
         let suits = subQuality.description.split(' ');
         suits.forEach(suit => {
           switch (suit) {
@@ -220,13 +225,13 @@ export class CharacterSheet implements OnInit {
 
     for (var i = 0; i < numDice; i++) {
       var newDie: string = this.rollDie();
-      if (newDie == 'Weave') {
+      if (newDie == 'Epic') {
         rollResult.push((i+1) + ' - ' + newDie + ' -> ');
       } else {
         rollResult.push((i+1) + ' - ' + newDie + '\n');
       }
 
-      if (newDie == this.challengeStat || newDie == 'Weave') {
+      if (newDie == this.challengeStat || newDie == 'Epic') {
         successes++;
       }
 
@@ -245,7 +250,7 @@ export class CharacterSheet implements OnInit {
     }
 
     this.rollResult = "Rolling " + numDice + " Dice\n" +
-      successes + " Successes - " +
+      successes + " Successes\n" +
       rollResult.join("");
     this.diceOverride = '';
   }
