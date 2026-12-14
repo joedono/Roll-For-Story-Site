@@ -1,1 +1,101 @@
-<p>character-sheet-print works!</p>
+<h1>{{ name }}</h1>
+<p>
+  <label class="label">Level</label> {{ level }}<br>
+  <label class="label">Core Suit</label> {{ coreSuit }}
+</p>
+
+<h2>Bonuses</h2>
+<ul>
+  <li><label class="label">Arm</label> +{{ armBonus }}</li>
+  <li><label class="label">Leg</label> +{{ legBonus }}</li>
+  <li><label class="label">Brain</label> +{{ brainBonus }}</li>
+  <li><label class="label">Face</label> +{{ faceBonus }}</li>
+</ul>
+
+<p>
+  <b>Strikes:</b>&nbsp;<code>[_] [_] [_] [_] [_] [_] [_] [_] [_] [_]</code><br>
+  <b>Wounds:</b>&nbsp;<code>[_] [_] [_]</code>
+</p>
+
+<h2>Character Config</h2>
+<pre>{{ characterConfigs }}</pre>
+
+@if (pasts.length > 0 ) {
+  <div class="quality-container">
+    <hr>
+    <h2>Pasts</h2>
+    @for (quality of pasts; track quality) {
+      <hr>
+      <h3>{{ quality.title }}</h3>
+      <p>{{ quality.description }}</p>
+      @for (subQuality of quality.subQualities; track subQuality) {
+        <h4>{{ subQuality.title }}</h4>
+        <p>{{ subQuality.description }}</p>
+      }
+    }
+  </div>
+}
+
+@if (skills.length > 0) {
+  <div class="quality-container">
+    <hr>
+    <h2>Skills</h2>
+    @for (quality of skills; track quality) {
+      <hr>
+      <h3>{{ quality.title }}</h3>
+      <p>{{ quality.description }}</p>
+      @for (subQuality of quality.subQualities; track subQuality) {
+        <h4>{{ subQuality.title }}</h4>
+        <p>{{ subQuality.description }}</p>
+      }
+    }
+  </div>
+}
+
+@if (troubles.length > 0) {
+  <div class="quality-container">
+    <hr>
+    <h2>Troubles</h2>
+    @for (quality of troubles; track quality) {
+      <hr>
+      <h3>{{ quality.title }}</h3>
+      <p>{{ quality.description }}</p>
+      @for (subQuality of quality.subQualities; track subQuality) {
+        <h4>{{ subQuality.title }}</h4>
+        <p>{{ subQuality.description }}</p>
+      }
+    }
+  </div>
+}
+
+@if (edges.length > 0) {
+  <div class="quality-container">
+    <hr>
+    <h2>Edges</h2>
+    @for (quality of edges; track quality) {
+      <hr>
+      <h3>{{ quality.title }}</h3>
+      <p>{{ quality.description }}</p>
+      @for (subQuality of quality.subQualities; track subQuality) {
+        <h4>{{ subQuality.title }}</h4>
+        <p>{{ subQuality.description }}</p>
+      }
+    }
+  </div>
+}
+
+@if (gear.length > 0) {
+  <div class="quality-container">
+    <hr>
+    <h2>Gear</h2>
+    @for (quality of gear; track quality) {
+      <hr>
+      <h3>{{ quality.title }}</h3>
+      <p>{{ quality.description }}</p>
+      @for (subQuality of quality.subQualities; track subQuality) {
+        <h4>{{ subQuality.title }}</h4>
+        <p>{{ subQuality.description }}</p>
+      }
+    }
+  </div>
+}
